@@ -1,0 +1,46 @@
+{
+  "name": "scope-mode",
+  "version": "0.1.0",
+  "description": "Keep a coding agent (Claude Code, Codex CLI) inside an agreed scope while it works: path rules, layer import rules and a change budget, enforced by hooks.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "scope-mode": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "packageManager": "pnpm@10.34.9",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mturacode/scope-mode.git"
+  },
+  "homepage": "https://github.com/mturacode/scope-mode#readme",
+  "bugs": {
+    "url": "https://github.com/mturacode/scope-mode/issues"
+  },
+  "keywords": [
+    "claude-code",
+    "codex",
+    "hooks",
+    "ai-agent",
+    "scope",
+    "guardrails",
+    "code-review"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/chmod-bin.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm build && vitest run",
+    "bench": "pnpm build && node bench/pre-latency.mjs",
+    "prepublishOnly": "pnpm typecheck && pnpm build && pnpm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
